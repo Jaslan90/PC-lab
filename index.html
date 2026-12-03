@@ -3,7 +3,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-
 <title>ICT-lessen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,6 +100,8 @@ a.lesson:hover{border-color:var(--copper);box-shadow:inset 0 0 0 1px var(--coppe
 .hp{height:20px;border:2px solid #8a7664;background:#2a1612;position:relative}
 .hp i{display:block;height:100%;background:linear-gradient(#ef6a56,#a52a1e);transition:width .8s}
 .note{margin-top:32px;font-size:13px;color:var(--muted);max-width:64ch}
+.nieuws{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.nieuws .nieuw{margin:0}
 .nieuw{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:8px 14px;border:1.5px solid var(--copper);background:var(--surface);color:var(--ink);text-decoration:none;font:600 15px var(--body);border-radius:3px}
 .nieuw:hover{background:var(--copper);color:var(--on-copper)}
 .nieuw-tag{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
@@ -109,7 +110,10 @@ a.lesson:hover{border-color:var(--copper);box-shadow:inset 0 0 0 1px var(--coppe
 
 <div class="wrap">
   <header class="top"><div class="brand" id="brand">ICT <span>lessen</span></div><div class="meta" id="meta">Zelfstandig werken</div><button type="button" class="ict-theme" data-theme-toggle></button></header>
-  <a class="nieuw" href="koelpasta-werkblad.html"><span class="nieuw-tag">Praktijkopdracht</span>Koelpasta-werkblad: test vier patronen <span aria-hidden="true">&rarr;</span></a>
+  <div class="nieuws">
+    <a class="nieuw" href="koelpasta-werkblad.html"><span class="nieuw-tag">Praktijkopdracht</span>Koelpasta-werkblad: test vier patronen <span aria-hidden="true">&rarr;</span></a>
+    <a class="nieuw" href="bitkaarten.html"><span class="nieuw-tag">Spel</span>Bitkaarten: binair rekenen met kaarten <span aria-hidden="true">&rarr;</span></a>
+  </div>
   <h1 id="h1">Kies een opdracht.</h1>
   <p class="lead" id="lead">Elke les is een opdracht die je zelf uitvoert, in je eigen tempo. Je ziet direct wat goed gaat en wat niet.</p>
   <div class="layout">
@@ -476,6 +480,7 @@ var POSTERS=[['cpu','Processor'],['board','Moederbord'],['ram','Geheugen'],['gpu
 document.getElementById('plist').innerHTML=POSTERS.map(function(x){return '<a href="posters.html#'+x[0]+'">'+x[1]+'</a>';}).join('');
 })();
 </script>
+
 
 
 
