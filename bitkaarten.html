@@ -118,6 +118,19 @@ body.in-comp .stage{border-color:var(--comp)}
 .calc tr.total td{border-bottom:0;font-weight:700}
 .calc tr.total td:last-child{font-size:1.4rem;color:var(--comp)}
 .tip{color:var(--muted);font-size:.92rem;max-width:65ch;line-height:1.6;margin:0}
+.hint{color:var(--comp);font-weight:600;font-size:.95rem;margin:0}
+body:not(.in-p2) .p2only{display:none!important}
+body.in-p2 .p1only{display:none!important}
+.divider{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
+.cols8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1vw,12px);width:100%;max-width:820px}
+.col8{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0}
+.col8 .v{font-family:var(--f-display);font-weight:700;text-align:center;color:var(--muted);font-size:clamp(.85rem,2.6vw,1.4rem);background:var(--card-off);border-radius:8px;padding:6px 0;font-variant-numeric:tabular-nums}
+.col8 .b{font-family:var(--f-display);font-weight:700;text-align:center;font-size:clamp(1.6rem,6vw,3.4rem);line-height:1;padding:14px 0;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.col8 .b.one{background:var(--card);border-color:var(--card);color:var(--led)}
+.answer{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;width:100%}
+.answer input{font:700 clamp(1.4rem,4vw,2rem) var(--f-display);width:min(100%,220px);padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center;font-variant-numeric:tabular-nums}
+.answer input.bad{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad)}
+.rowscore{display:flex;gap:10px;align-items:baseline;justify-content:space-between;width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -141,13 +154,13 @@ body.in-comp .stage{border-color:var(--comp)}
     </div>
   </header>
 
-  <div class="comp-banner comp-only">
+  <div class="comp-banner comp-only p1only">
     <span>Wedstrijd</span>
     <div class="levels" id="levels"></div>
     <span id="compProgress">Som 1 van 18</span>
   </div>
 
-  <section class="stage" aria-live="polite">
+  <section class="stage p1only" aria-live="polite">
     <p class="prompt" id="prompt">Draai de kaarten om zodat de stippen samen dit getal maken:</p>
     <div class="target" id="target">13</div>
     <div class="cards" id="cards"></div>
@@ -175,7 +188,7 @@ body.in-comp .stage{border-color:var(--comp)}
     </div>
   </div>
 
-  <div class="bar comp-only">
+  <div class="bar comp-only p1only">
     <div class="stats">
       <div class="stat"><small>Goed</small><b id="cDone">0</b></div>
       <div class="stat"><small>Foute klikken</small><b id="cWrong">0</b></div>
@@ -183,6 +196,35 @@ body.in-comp .stage{border-color:var(--comp)}
     </div>
     <div class="controls">
       <button type="button" class="ghost" id="stopComp">Wedstrijd stoppen</button>
+    </div>
+  </div>
+
+  <div class="comp-banner p2only">
+    <span>Wedstrijd, deel 2: lees de code</span>
+    <span id="p2Progress">Som 1 van 6</span>
+  </div>
+
+  <section class="stage p2only" aria-live="polite">
+    <p class="prompt">Welk getal staat hier binair? De rij met waarden helpt je met rekenen.</p>
+    <div class="cols8" id="p2Cols"></div>
+    <form class="answer" id="p2Form" autocomplete="off">
+      <input id="p2In" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-label="Jouw antwoord" placeholder="?">
+      <button type="submit" class="primary comp" id="p2Go">Controleer</button>
+    </form>
+    <div class="feedback" id="p2Fb"></div>
+    <div class="reveal" id="p2Reveal" hidden>
+      <div class="rv-eq" id="p2Eq"></div>
+    </div>
+  </section>
+
+  <div class="bar p2only">
+    <div class="stats">
+      <div class="stat"><small>Goed</small><b id="p2Done">0</b></div>
+      <div class="stat"><small>Foute pogingen</small><b id="p2Wrong">0</b></div>
+      <div class="stat"><small>Tijd</small><b id="p2Time">0:00</b></div>
+    </div>
+    <div class="controls">
+      <button type="button" class="ghost" id="p2Stop">Wedstrijd stoppen</button>
     </div>
   </div>
 
@@ -204,11 +246,23 @@ body.in-comp .stage{border-color:var(--comp)}
     <h2>Wedstrijd</h2>
     <p>18 sommen: eerst 6 met 4 bits, dan 6 met 5 bits en tot slot 6 met 8 bits. Iedereen krijgt dezelfde getallen. Elke kaart die je verkeerd omdraait kost punten, en hoe sneller je klaar bent, hoe meer bonuspunten.</p>
     <label for="pw">Wachtwoord van de docent</label>
+    <p class="hint">Tip: vriend in elf-taal</p>
     <input id="pw" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <div class="err" id="pwErr"></div>
     <button type="submit" class="primary comp">Start wedstrijd</button>
     <button type="button" class="ghost" id="pwCancel">Annuleren</button>
   </form>
+</div>
+
+<div class="overlay" id="p2Over" hidden>
+  <div class="box">
+    <h2>Alles klaar!</h2>
+    <div>Totaalscore</div>
+    <div class="big" id="p2Final">0</div>
+    <table class="calc" id="p2Calc"></table>
+    <button type="button" class="primary comp" id="p2Again">Deel 2 opnieuw</button>
+    <button type="button" class="ghost" id="p2Close">Terug naar oefenen</button>
+  </div>
 </div>
 
 <div class="overlay" id="compOver" hidden>
@@ -217,7 +271,16 @@ body.in-comp .stage{border-color:var(--comp)}
     <div>Jouw score</div>
     <div class="big" id="cFinal">0</div>
     <table class="calc" id="cCalc"></table>
-    <button type="button" class="primary comp" id="cAgain">Wedstrijd opnieuw</button>
+    <hr class="divider">
+    <form id="pw2Form" style="display:flex;flex-direction:column;gap:10px">
+      <strong>Deel 2: lees de binaire code</strong>
+      <label for="pw2">Wachtwoord voor deel 2</label>
+      <p class="hint">Tip: land van de donkere heer</p>
+      <input id="pw2" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div class="err" id="pw2Err"></div>
+      <button type="submit" class="primary comp">Start deel 2</button>
+    </form>
+    <button type="button" class="ghost" id="cAgain">Deel 1 opnieuw</button>
     <button type="button" class="ghost" id="cClose">Terug naar oefenen</button>
   </div>
 </div>
@@ -452,7 +515,7 @@ const COMP_SET = [
 ];
 const COMP_LIST = COMP_SET.flatMap(l => l.nums.map(n => ({bits:l.bits, n})));
 const PTS_PER_SUM = 100, PTS_PER_WRONG = 25, TARGET_SECS = 300, BONUS_PER_SEC = 2;
-const C = { active:false, idx:0, wrong:0, start:0, timer:null };
+const C = { active:false, idx:0, wrong:0, start:0, timer:null, total:0 };
 
 const values = () => Array.from({length:S.bits}, (_,i) => 2 ** (S.bits-1-i));
 const sum = () => values().reduce((t,v,i) => t + (S.on[i] ? v : 0), 0);
@@ -648,19 +711,21 @@ function endComp(){
   const minus = C.wrong * PTS_PER_WRONG;
   const bonus = Math.max(0, TARGET_SECS - secs) * BONUS_PER_SEC;
   const total = Math.max(0, base - minus + bonus);
+  C.total = total; C.secs = secs;
   $("cFinal").textContent = total;
   $("cCalc").innerHTML = `
     <tr><td>${COMP_LIST.length} sommen × ${PTS_PER_SUM}</td><td>${base}</td></tr>
     <tr><td>${C.wrong} foute klikken × −${PTS_PER_WRONG}</td><td>−${minus}</td></tr>
     <tr><td>Tijdbonus (${fmt(secs)}; ${BONUS_PER_SEC} per seconde onder ${fmt(TARGET_SECS)})</td><td>+${bonus}</td></tr>
     <tr class="total"><td>Totaal</td><td>${total}</td></tr>`;
-  $("compOver").hidden = false; $("cClose").focus();
+  $("pw2").value = ""; $("pw2Err").textContent = "";
+  $("compOver").hidden = false; $("pw2").focus();
 }
 
 function leaveComp(){
-  clearInterval(C.timer); clearTimeout(nextTimer);
-  C.active = false; document.body.classList.remove("in-comp");
-  $("compOver").hidden = true;
+  clearInterval(C.timer); clearInterval(P.timer); clearTimeout(nextTimer); clearTimeout(P.next);
+  C.active = false; document.body.classList.remove("in-comp","in-p2");
+  $("compOver").hidden = true; $("p2Over").hidden = true; S.locked = false;
   S.mode = "make"; S.bits = 5;
   [...$("modeSeg").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === "make"));
   [...$("bitSeg").children].forEach(b => b.setAttribute("aria-pressed", +b.dataset.bits === 5));
@@ -679,6 +744,86 @@ $("pwForm").addEventListener("submit", e => {
 $("stopComp").addEventListener("click", leaveComp);
 $("cClose").addEventListener("click", leaveComp);
 $("cAgain").addEventListener("click", startComp);
+
+
+/* ---------- Wedstrijd, deel 2: binair omrekenen naar een gewoon getal ---------- */
+const P_SET = [90, 165, 27, 134, 181, 217];      // voor iedereen hetzelfde, 8 bits
+const P_PTS = 100, P_WRONG = 25, P_TARGET = 240, P_BONUS = 2;
+const P = { idx:0, wrong:0, start:0, timer:null, next:null, locked:false };
+const pElapsed = () => Math.floor((Date.now() - P.start) / 1000);
+const bin8 = n => n.toString(2).padStart(8, "0");
+
+function renderP2(){
+  $("p2Progress").textContent = P.idx < P_SET.length ? `Som ${P.idx+1} van ${P_SET.length}` : "Alle sommen gedaan";
+  $("p2Done").textContent = P.idx; $("p2Wrong").textContent = P.wrong; $("p2Time").textContent = fmt(pElapsed());
+}
+
+function p2Round(){
+  clearTimeout(P.next); P.locked = false;
+  const code = bin8(P_SET[P.idx]);
+  $("p2Cols").innerHTML = [128,64,32,16,8,4,2,1].map((v,i) =>
+    `<div class="col8"><span class="v">${v}</span><span class="b ${code[i]==="1"?"one":""}">${code[i]}</span></div>`).join("");
+  $("p2In").value = ""; $("p2In").classList.remove("bad"); $("p2In").disabled = false; $("p2Go").disabled = false;
+  $("p2Fb").textContent = ""; $("p2Fb").className = "feedback";
+  $("p2Reveal").hidden = true;
+  renderP2(); $("p2In").focus();
+}
+
+function startP2(){
+  clearInterval(C.timer); clearTimeout(nextTimer); clearInterval(P.timer);
+  $("compOver").hidden = true; $("p2Over").hidden = true;
+  document.body.classList.add("in-comp","in-p2"); C.active = false;
+  P.idx = 0; P.wrong = 0; P.start = Date.now();
+  P.timer = setInterval(() => { $("p2Time").textContent = fmt(pElapsed()); }, 250);
+  p2Round();
+}
+
+function p2Answer(e){
+  e.preventDefault();
+  if (P.locked) return;
+  const raw = $("p2In").value.trim();
+  if (!/^\d+$/.test(raw)) { $("p2Fb").textContent = "Vul een getal in."; $("p2Fb").className = "feedback bad"; return; }
+  const n = parseInt(raw, 10), target = P_SET[P.idx];
+  if (n === target){
+    P.locked = true; $("p2In").disabled = true; $("p2Go").disabled = true;
+    const code = bin8(target), parts = [128,64,32,16,8,4,2,1].filter((v,i) => code[i] === "1");
+    $("p2Fb").textContent = "Goed zo!"; $("p2Fb").className = "feedback good";
+    $("p2Eq").innerHTML = `binair <b>${code}</b> = ${parts.join(" + ")} = decimaal <b>${target}</b>`;
+    $("p2Reveal").hidden = false;
+    P.idx++; renderP2();
+    P.next = setTimeout(P.idx >= P_SET.length ? endP2 : p2Round, P.idx >= P_SET.length ? 1500 : 2000);
+  } else {
+    P.wrong++; renderP2();
+    $("p2In").classList.add("bad"); setTimeout(() => $("p2In").classList.remove("bad"), 500);
+    $("p2Fb").textContent = "Nee, dat klopt niet. Tel de waarden van de kaarten met een 1 bij elkaar op."; $("p2Fb").className = "feedback bad";
+    $("p2In").select();
+  }
+}
+
+function endP2(){
+  clearInterval(P.timer); P.locked = true;
+  const secs = pElapsed(), base = P_SET.length * P_PTS, minus = P.wrong * P_WRONG;
+  const bonus = Math.max(0, P_TARGET - secs) * P_BONUS, part2 = Math.max(0, base - minus + bonus);
+  const total = (C.total || 0) + part2;
+  $("p2Final").textContent = total;
+  $("p2Calc").innerHTML = `
+    <tr><td>Deel 1 (kaarten omdraaien)</td><td>${C.total || 0}</td></tr>
+    <tr><td>Deel 2: ${P_SET.length} sommen × ${P_PTS}</td><td>${base}</td></tr>
+    <tr><td>${P.wrong} foute pogingen × −${P_WRONG}</td><td>−${minus}</td></tr>
+    <tr><td>Tijdbonus (${fmt(secs)}; ${P_BONUS} per seconde onder ${fmt(P_TARGET)})</td><td>+${bonus}</td></tr>
+    <tr class="total"><td>Totaal</td><td>${total}</td></tr>`;
+  $("p2Over").hidden = false; $("p2Close").focus();
+}
+
+$("pw2Form").addEventListener("submit", e => {
+  e.preventDefault();
+  if ($("pw2").value.trim().toUpperCase() === "MORDOR"){ $("pw2").value = ""; $("pw2Err").textContent = ""; startP2(); }
+  else { $("pw2Err").textContent = "Dat wachtwoord klopt niet. Lees de tip nog eens."; $("pw2").select(); }
+});
+$("p2Form").addEventListener("submit", p2Answer);
+$("p2Stop").addEventListener("click", leaveComp);
+$("p2Close").addEventListener("click", leaveComp);
+$("p2Again").addEventListener("click", startP2);
 
 /* ---------- Oefenen ---------- */
 $("modeSeg").addEventListener("click", e => {
